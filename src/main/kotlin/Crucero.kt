@@ -1,5 +1,5 @@
 // Subclase Crucero
-class Crucero(coordenadas: List<Pair<Int, Int>>) : Barco() {
+class Crucero(var coordenadas: List<Pair<Int, Int>> = listOf()) : Barco() {
     var localizacion: MutableList<Pair<Int, Int>> = mutableListOf()
 
     init {
@@ -8,5 +8,9 @@ class Crucero(coordenadas: List<Pair<Int, Int>>) : Barco() {
         } else {
             throw IllegalArgumentException("El Crucero debe tener 2 coordenadas.")
         }
+    }
+
+    override fun toString(): String {
+        return "Crucero(coordenadas=$coordenadas)"
     }
 }
