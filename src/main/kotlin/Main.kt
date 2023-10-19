@@ -57,12 +57,12 @@ fun main() {
     //lista de barcos salida del metodo de la clase tablero
     val listaBarcos = mutableListOf<Barco>()
 
-    /*for (i in 0..<elementos.length) {
+    for (i in 0..<elementos.length) {
         for (j in 0..<elementos.item(i).childNodes.length) {
             //tipoBarco almacena el tipo de barco que se encuentra en el Xml
             val tipoBarco = elementos.item(i).childNodes.item(j).nodeName
             //val coordenadas = elementos.item(i).childNodes.item(j).textContent //la listOf<Pair> debe salir de aqui
-            println(elementos.item(i).childNodes.item(j).textContent) //la listOf<Pair> debe salir de aqui
+            //println(elementos.item(i).childNodes.item(j).textContent) //la listOf<Pair> debe salir de aqui
             when (tipoBarco) {
                 "portaviones" -> listaBarcos.add(Portaviones(listOf(Pair(1, 2), Pair(1, 3), Pair(1, 4), Pair(1, 5), Pair(1, 6))))
                 "buque" -> listaBarcos.add(Buque(listOf(Pair(1, 2), Pair(1, 3), Pair(1, 4), Pair(1, 5))))
@@ -71,7 +71,12 @@ fun main() {
                 "lancha" -> listaBarcos.add(Lancha(listOf(Pair(1, 2))))
             }
         }
-    }*/
+    }
+
+    val coords = tablero.recuperarPartida(doc)
+    for (item in coords){
+        println(item)
+    }
 
     //no olvidar borrar contenido antes de guardar para eivtar errores de sobrescrito
     guardarDocumentoXML(doc, "batalla_navalPRUEBA.xml")
